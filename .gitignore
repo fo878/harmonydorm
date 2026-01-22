@@ -1,0 +1,50 @@
+# Java
+*.class
+*.jar
+*.war
+*.ear
+target/
+.mvn/
+mvnw
+mvnw.cmd
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# PC 端 (Vue 3)
+frontend/web-admin/node_modules/
+frontend/web-admin/dist/
+frontend/web-admin/.vite/
+frontend/web-admin/.DS_Store
+frontend/web-admin/.env.local
+frontend/web-admin/.env.*.local
+
+# 微信小程序
+frontend/miniprogram/miniprogram_npm/
+frontend/miniprogram/node_modules/
+frontend/miniprogram/.vscode/
+frontend/miniprogram/project.private.config.json
+
+# 日志
+*.log
+logs/
+
+# 敏感配置
+.env
+*.env
+application-local.yml
+application-local.properties
+
+# 数据库
+*.db
+*.sqlite
+
+# 临时文件
+*.tmp
+*.bak
+*.cache
