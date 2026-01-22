@@ -1,0 +1,76 @@
+<!--pages/class/class.wxml-->
+<view class="container">
+  <!-- 班级统计 -->
+  <view class="class-stats">
+    <stat-card 
+      label="班级总扣分" 
+      value="{{classStats.totalPoints || 0}}" 
+      unit="分"
+      color="#F56C6C" 
+    />
+    <stat-card 
+      label="人均扣分" 
+      value="{{classStats.avgPoints || 0}}" 
+      unit="分"
+      color="#E6A23C" 
+    />
+    <stat-card 
+      label="学生人数" 
+      value="{{classStats.studentCount || 0}}" 
+      unit="人"
+      color="#409EFF" 
+    />
+  </view>
+
+  <!-- 排序选项 -->
+  <view class="sort-options">
+    <view 
+      class="sort-btn {{sortBy === 'totalPoints' ? 'active' : ''}}" 
+      bindtap="changeSort" 
+      data-sort="totalPoints"
+    >
+      按总扣分
+    </view>
+    <view 
+      class="sort-btn {{sortBy === 'recordCount' ? 'active' : ''}}" 
+      bindtap="changeSort" 
+      data-sort="recordCount"
+    >
+      按记录数
+    </view>
+  </view>
+
+  <!-- 学生排名 -->
+  <view class="section-title">扣分排名</view>
+  <view class="ranking-list">
+    <view 
+      class="ranking-item" 
+      wx:for="{{ranking}}" 
+      wx:key="studentId"
+      bindtap="viewStudentDetail"
+      data-student="{{item}}"
+    >
+      <view class="rank-index {{item.rank <= 3 ? 'top' : ''}}">
+        {{item.rank}}
+      </view>
+      <view class="rank-info">
+        <view class="rank-name">{{item.name}}</view>
+        <view class="rank-detail">
+          <text>{{item.studentId}}</text>
+          <text class="separator">·</text>
+          <text>{{item.dormNumber || '-'}}</text>
+        </view>
+      </view>
+      <view class="rank-points">
+        <view class="points-value">{{item.totalPoints || 0}}</view>
+        <view class="points-label">分</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{ranking.length === 0 && !loading}}">
+    <view class="empty-icon">📊</view>
+    <view class="empty-text">暂无数据</view>
+  </view>
+</view>

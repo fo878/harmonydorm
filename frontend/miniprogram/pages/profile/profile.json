@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "record-list": "/components/record-list/index"
+  },
+  "navigationBarTitleText": "我的",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

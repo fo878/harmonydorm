@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "record-list": "/components/record-list/index"
+  },
+  "navigationBarTitleText": "首页",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

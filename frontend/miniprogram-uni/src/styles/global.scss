@@ -1,0 +1,178 @@
+/**
+ * 全局样式
+ */
+
+/* ========== 基础重置 ========== */
+page {
+  background-color: #F9F6F0;
+  font-size: 30rpx;
+  color: #333333;
+  line-height: 1.5;
+}
+
+/* ========== 通用类 ========== */
+
+/* 布局 */
+.container {
+  padding: 32rpx;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-around {
+  justify-content: space-around;
+}
+
+.align-center {
+  align-items: center;
+}
+
+/* 间距 */
+.mt-xs { margin-top: 8rpx; }
+.mt-sm { margin-top: 16rpx; }
+.mt-md { margin-top: 24rpx; }
+.mt-lg { margin-top: 32rpx; }
+.mt-xl { margin-top: 48rpx; }
+
+.mb-xs { margin-bottom: 8rpx; }
+.mb-sm { margin-bottom: 16rpx; }
+.mb-md { margin-bottom: 24rpx; }
+.mb-lg { margin-bottom: 32rpx; }
+.mb-xl { margin-bottom: 48rpx; }
+
+.p-xs { padding: 8rpx; }
+.p-sm { padding: 16rpx; }
+.p-md { padding: 24rpx; }
+.p-lg { padding: 32rpx; }
+.p-xl { padding: 48rpx; }
+
+/* 文本 */
+.text-primary {
+  color: #88C9A1;
+}
+
+.text-secondary {
+  color: #666666;
+}
+
+.text-tertiary {
+  color: #888888;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-bold {
+  font-weight: 600;
+}
+
+/* 卡片 */
+.card {
+  background-color: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 48rpx;
+  border-radius: 48rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  transition: all 150ms;
+}
+
+.btn-primary {
+  background-color: #88C9A1;
+  color: #FFFFFF;
+}
+
+.btn-secondary {
+  background-color: #E6F2F8;
+  color: #88C9A1;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 2rpx solid #88C9A1;
+  color: #88C9A1;
+}
+
+/* 标签 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+}
+
+.tag-hygiene {
+  background-color: #E8F5E9;
+  color: #88C9A1;
+}
+
+.tag-discipline {
+  background-color: #FFF3E0;
+  color: #FFB347;
+}
+
+.tag-safety {
+  background-color: #E3F2FD;
+  color: #6BB6E6;
+}
+
+/* 分割线 */
+.divider {
+  height: 1rpx;
+  background-color: rgba(0, 0, 0, 0.08);
+  margin: 32rpx 0;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 96rpx 0;
+  color: #888888;
+}
+
+.empty-state-text {
+  margin-top: 32rpx;
+  font-size: 28rpx;
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 96rpx 0;
+}

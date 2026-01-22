@@ -1,0 +1,54 @@
+<!--pages/statistics/statistics.wxml-->
+<view class="container">
+  <!-- 日期范围选择 -->
+  <view class="date-range">
+    <view class="date-btn {{activeTab === 'week' ? 'active' : ''}}" bindtap="changeTab" data-tab="week">
+      本周
+    </view>
+    <view class="date-btn {{activeTab === 'month' ? 'active' : ''}}" bindtap="changeTab" data-tab="month">
+      本月
+    </view>
+    <view class="date-btn {{activeTab === 'all' ? 'active' : ''}}" bindtap="changeTab" data-tab="all">
+      全部
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-grid">
+    <stat-card label="总扣分" value="{{statistics.totalPoints || 0}}" unit="分" color="#F56C6C" />
+    <stat-card label="扣分次数" value="{{statistics.totalCount || 0}}" unit="次" color="#409EFF" />
+    <stat-card label="平均分" value="{{statistics.avgPoints || 0}}" unit="分" color="#E6A23C" />
+    <stat-card label="记录天数" value="{{statistics.recordDays || 0}}" unit="天" color="#67C23A" />
+  </view>
+
+  <!-- 扣分趋势 -->
+  <view class="section-title">扣分趋势</view>
+  <view class="chart-container">
+    <view class="chart-placeholder">
+      <text>图表区域（需要引入 ECharts 小程序版）</text>
+    </view>
+  </view>
+
+  <!-- 扣分分类统计 -->
+  <view class="section-title">扣分分类</view>
+  <view class="category-stats">
+    <view class="category-item" wx:for="{{categoryStats}}" wx:key="category">
+      <view class="category-header">
+        <view class="category-name" style="background: {{item.color}}">
+          {{item.category}}
+        </view>
+        <view class="category-count">{{item.count}}次</view>
+      </view>
+      <view class="category-bar">
+        <view class="category-progress" style="width: {{item.percent}}%; background: {{item.color}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 班级统计入口（班主任/管理员） -->
+  <view class="class-entry" wx:if="{{canAccessClassStats}}">
+    <button class="entry-btn" bindtap="goToClassStats">
+      查看班级统计 →
+    </button>
+  </view>
+</view>

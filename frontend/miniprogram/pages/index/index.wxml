@@ -1,0 +1,45 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-name">{{userInfo.name || '未登录'}}</view>
+    <view class="user-info">
+      <text wx:if="{{userInfo.class}}">{{userInfo.class}}</text>
+      <text wx:if="{{userInfo.dormNumber}}" class="separator">·</text>
+      <text wx:if="{{userInfo.dormNumber}}">{{userInfo.dormNumber}}</text>
+    </view>
+    <view class="user-role" wx:if="{{userInfo.roleName}}">
+      <text>{{userInfo.roleName}}</text>
+    </view>
+  </view>
+
+  <!-- 个人统计 -->
+  <view class="stats-row">
+    <view class="stat-item">
+      <view class="stat-value">{{stats.totalPoints || 0}}</view>
+      <view class="stat-label">总扣分</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-value">{{stats.recordCount || 0}}</view>
+      <view class="stat-label">扣分次数</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-value">{{stats.classRank || '-'}}</view>
+      <view class="stat-label">班级排名</view>
+    </view>
+  </view>
+
+  <!-- 最近记录 -->
+  <view class="section-header">
+    <view class="section-title">最近记录</view>
+    <view class="section-more" bindtap="goToProfile">查看全部 →</view>
+  </view>
+
+  <record-list records="{{recentRecords}}" />
+  
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{recentRecords.length === 0 && !loading}}">
+    <view class="empty-icon">🎉</view>
+    <view class="empty-text">暂无扣分记录，继续保持！</view>
+  </view>
+</view>

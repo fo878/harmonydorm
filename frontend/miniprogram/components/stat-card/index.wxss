@@ -1,0 +1,24 @@
+/* components/stat-card/index.wxss */
+.stat-card {
+  padding: 40rpx 30rpx;
+  border-radius: 16rpx;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.stat-value {
+  font-size: 56rpx;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.stat-unit {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 10rpx;
+}

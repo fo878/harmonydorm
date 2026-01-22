@@ -1,0 +1,22 @@
+<!--components/record-list/index.wxml-->
+<view class="record-list">
+  <view class="record-item" wx:for="{{records}}" wx:key="recordId">
+    <view class="record-header">
+      <view class="record-category" style="background: {{item.categoryColor}}">
+        {{item.category}}
+      </view>
+      <view class="record-date">{{item.relativeDate}}</view>
+    </view>
+    <view class="record-content">
+      <view class="record-title">{{item.ruleName}}</view>
+      <view class="record-points" style="color: {{item.pointsColor}}">-{{item.points}}分</view>
+    </view>
+    <view class="record-remarks" wx:if="{{item.remarks}}">
+      备注：{{item.remarks}}
+    </view>
+  </view>
+  
+  <view class="empty" wx:if="{{records.length === 0}}">
+    <view class="empty-text">暂无记录</view>
+  </view>
+</view>

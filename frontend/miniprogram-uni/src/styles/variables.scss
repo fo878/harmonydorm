@@ -1,0 +1,46 @@
+/**
+ * CSS 变量定义
+ * 基于设计规范: https://github.com/your-repo/design-specs
+ */
+
+/* ========== 主色调 ========== */
+--color-primary: #88C9A1;
+--color-primary-light: #A8DDBB;
+--color-primary-dark: #6FB087;
+
+/* ========== 辅助色 ========== */
+--color-bg: #F9F6F0;
+--color-card-bg: #E6F2F8;
+--color-accent: #FFB347;
+
+/* ========== 文本颜色 ========== */
+--color-text-primary: #333333;
+--color-text-secondary: #666666;
+--color-text-tertiary: #888888;
+--color-text-placeholder: #AAAAAA;
+
+/* ========== 间距 ========== */
+--spacing-xs: 8rpx;
+--spacing-sm: 16rpx;
+--spacing-md: 24rpx;
+--spacing-lg: 32rpx;
+--spacing-xl: 48rpx;
+
+/* ========== 圆角 ========== */
+--radius-sm: 12rpx;
+--radius-md: 16rpx;
+--radius-lg: 24rpx;
+--radius-pill: 48rpx;
+
+/* ========== 阴影 ========== */
+--shadow-sm: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+--shadow-md: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+
+/* ========== 过渡 ========== */
+--transition-fast: 150ms;
+--transition-normal: 300ms;
+
+/* ========== 扣分类别颜色 ========== */
+--category-hygiene: #88C9A1;
+--category-discipline: #FFB347;
+--category-safety: #6BB6E6;

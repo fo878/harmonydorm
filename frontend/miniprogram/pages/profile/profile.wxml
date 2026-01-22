@@ -1,0 +1,53 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-avatar">
+      <text class="avatar-text">{{userInfo.name ? userInfo.name.charAt(0) : '?'}}</text>
+    </view>
+    <view class="user-info">
+      <view class="user-name">{{userInfo.name || '未登录'}}</view>
+      <view class="user-detail">
+        <text wx:if="{{userInfo.studentId}}">学号：{{userInfo.studentId}}</text>
+      </view>
+      <view class="user-detail">
+        <text wx:if="{{userInfo.class}}">班级：{{userInfo.class}}</text>
+        <text wx:if="{{userInfo.dormNumber}}" class="separator">·</text>
+        <text wx:if="{{userInfo.dormNumber}}">{{userInfo.dormNumber}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计数据 -->
+  <view class="stats-summary">
+    <view class="summary-item">
+      <view class="summary-value">{{stats.totalPoints || 0}}</view>
+      <view class="summary-label">总扣分</view>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <view class="summary-value">{{stats.recordCount || 0}}</view>
+      <view class="summary-label">记录数</view>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <view class="summary-value">{{stats.classRank || '-'}}</view>
+      <view class="summary-label">班级排名</view>
+    </view>
+  </view>
+
+  <!-- 扣分记录列表 -->
+  <view class="section-title">扣分记录</view>
+  <record-list records="{{allRecords}}" />
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{allRecords.length === 0 && !loading}}">
+    <view class="empty-icon">🎉</view>
+    <view class="empty-text">暂无扣分记录，继续保持！</view>
+  </view>
+
+  <!-- 退出登录按钮 -->
+  <view class="logout-section" wx:if="{{isLoggedIn}}">
+    <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+  </view>
+</view>

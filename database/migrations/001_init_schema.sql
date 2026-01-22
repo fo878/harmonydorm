@@ -2,7 +2,7 @@
 -- 数据库: PostgreSQL
 
 -- 创建数据库
--- CREATE DATABASE harmonydorm;
+--CREATE DATABASE harmonydorm;
 -- \c harmonydorm;
 
 -- 1. 宿舍表
@@ -44,19 +44,24 @@ COMMENT ON COLUMN deduction_rule.is_active IS '是否启用';
 -- 3. 学生表
 CREATE TABLE student (
     student_id VARCHAR(50) PRIMARY KEY,
-    name VARCHAR(50) NOT NULL,
-    class VARCHAR(50) NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    class_ VARCHAR(50) NOT NULL,
     dorm_id INTEGER REFERENCES dormitory(dorm_id),
     phone VARCHAR(20),
     role VARCHAR(20) DEFAULT 'STUDENT', -- 'STUDENT', 'TEACHER', 'ADMIN'
+    password VARCHAR(255),
+    is_active BOOLEAN DEFAULT TRUE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 COMMENT ON TABLE student IS '学生信息表';
 COMMENT ON COLUMN student.student_id IS '学号';
+COMMENT ON COLUMN student.class_ IS '班级';
 COMMENT ON COLUMN student.dorm_id IS '所属宿舍ID';
 COMMENT ON COLUMN student.role IS '角色：学生/班主任/管理员';
+COMMENT ON COLUMN student.password IS '密码（BCrypt加密）';
+COMMENT ON COLUMN student.is_active IS '是否激活';
 
 -- 4. 扣分记录表
 CREATE TABLE deduction_record (
@@ -97,7 +102,8 @@ COMMENT ON TABLE operation_log IS '操作日志表';
 
 -- 创建索引
 CREATE INDEX idx_student_dorm ON student(dorm_id);
-CREATE INDEX idx_student_class ON student(class);
+CREATE INDEX idx_student_class ON student(class_);
+CREATE INDEX idx_student_role ON student(role);
 CREATE INDEX idx_deduction_student ON deduction_record(student_id);
 CREATE INDEX idx_deduction_date ON deduction_record(deduction_date);
 CREATE INDEX idx_deduction_rule ON deduction_record(rule_id);
@@ -146,26 +152,26 @@ CREATE VIEW v_student_deduction_stats AS
 SELECT
     s.student_id,
     s.name,
-    s.class,
+    s.class_,
     d.dorm_number,
     COUNT(dr.record_id) as total_deductions,
     COALESCE(SUM(dr.points), 0) as total_points
 FROM student s
 LEFT JOIN dormitory d ON s.dorm_id = d.dorm_id
 LEFT JOIN deduction_record dr ON s.student_id = dr.student_id
-GROUP BY s.student_id, s.name, s.class, d.dorm_number;
+GROUP BY s.student_id, s.name, s.class_, d.dorm_number;
 
 -- 创建视图：班级扣分统计
 CREATE VIEW v_class_deduction_stats AS
 SELECT
-    s.class,
+    s.class_,
     COUNT(DISTINCT s.student_id) as student_count,
     COUNT(dr.record_id) as total_deductions,
     COALESCE(SUM(dr.points), 0) as total_points,
     COALESCE(AVG(dr.points), 0) as avg_points_per_student
 FROM student s
 LEFT JOIN deduction_record dr ON s.student_id = dr.student_id
-GROUP BY s.class;
+GROUP BY s.class_;
 
 -- 创建视图：宿舍扣分统计
 CREATE VIEW v_dorm_deduction_stats AS

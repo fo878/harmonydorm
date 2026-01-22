@@ -598,16 +598,66 @@ harmonydorm/
 
 #### 后端代码修改后
 ```bash
-# 每次修改 Java 代码后，必须执行
-cd backend
-mvn clean install
+# 每次修改 Java 代码后，必须执行（在 backend 目录下）
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
+mvn clean package -DskipTests
 
-# 如果编译失败，自动修复错误并重新打包，直到成功
-# 常见错误修复：
-# - 类型错误：检查类型定义
-# - 依赖缺失：添加缺失的依赖到 pom.xml
-# - 语法错误：修复代码语法
+# 验证应用能否成功启动（超时 20 秒）
+timeout 20 java -jar target/harmony-dorm-backend-1.0.0.jar
+
+# 检查启动日志中是否有以下成功标识：
+# - "Started HarmonyDormApplication"
+# - "Tomcat started on port 8080"
+# 如果编译或启动失败，自动修复错误并重新执行，直到成功
 ```
+
+**启动验证要点**：
+- ✅ 必须看到 `Started HarmonyDormApplication in X.XXX seconds`
+- ✅ 必须看到 `Tomcat started on port 8080 (http) with context path '/api/v1'`
+- ❌ 不应该有 `Exception` 或 `Error` 输出
+
+**常见错误及修复方法**：
+
+1. **JAVA_HOME 版本不匹配**
+   ```bash
+   # 错误示例：无效的标记: --release
+   # 解决方案：设置正确的 JAVA_HOME
+   export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
+   ```
+
+2. **Spring Data JPA 查询方法错误**
+   ```bash
+   # 错误示例：Unable to locate Attribute with the given name [class]
+   # 原因：使用 Java 保留字作为属性名（如 class_）
+   # 解决方案：在 Repository 中使用 @Query 注解显式指定 JPQL 查询
+   @Query("SELECT s FROM Student s WHERE s.class_ = :class_")
+   List<Student> findByClass_(@Param("class_") String class_);
+   ```
+
+3. **依赖缺失**
+   ```bash
+   # 解决方案：添加缺失的依赖到 pom.xml，然后重新编译
+   mvn clean package -DskipTests
+   ```
+
+4. **编译错误**
+   ```bash
+   # 查看详细错误信息
+   mvn clean compile -X
+
+   # 根据错误提示修复：
+   # - 类型不匹配：检查实体类和 DTO 的类型定义
+   # - 导入缺失：添加缺失的 import 语句
+   # - 语法错误：修复代码语法问题
+   ```
+
+**自动修复流程**：
+1. 运行验证命令（编译 + 启动测试）
+2. 如果有错误，分析错误日志并修复代码
+3. 重新编译：`mvn clean package -DskipTests`
+4. 重新验证启动：`timeout 20 java -jar target/harmony-dorm-backend-1.0.0.jar`
+5. 重复步骤 2-4 直到验证通过
+6. 验证通过后才能提交代码或继续下一步开发
 
 #### PC 端前端代码修改后
 ```bash
@@ -636,11 +686,17 @@ npm run build
 5. 验证通过后才能提交代码或继续下一步开发
 
 ### 验证检查清单
-- [ ] 后端：`mvn clean install` 成功
-- [ ] PC 端：`npm run build` 成功
-- [ ] 小程序：微信开发者工具编译成功
-- [ ] 功能测试：核心功能正常工作
-- [ ] 无控制台错误或警告
+- [ ] **后端**：
+  - [ ] `export JAVA_HOME=/usr/lib/jvm/java-17-openjdk` 环境变量设置
+  - [ ] `mvn clean package -DskipTests` 编译成功
+  - [ ] `timeout 20 java -jar target/harmony-dorm-backend-1.0.0.jar` 启动成功
+  - [ ] 启动日志包含 `Started HarmonyDormApplication`
+  - [ ] 启动日志包含 `Tomcat started on port 8080`
+  - [ ] 无 `Exception` 或 `Error` 输出
+- [ ] **PC 端**：`npm run build` 成功
+- [ ] **小程序**：微信开发者工具编译成功
+- [ ] **功能测试**：核心功能正常工作
+- [ ] **日志检查**：无控制台错误或警告
 
 ## 常用命令
 

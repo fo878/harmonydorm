@@ -1,0 +1,55 @@
+/* components/record-list/index.wxss */
+.record-list {
+  padding: 0;
+}
+
+.record-item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.record-category {
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  color: #fff;
+}
+
+.record-date {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.record-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.record-title {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.record-points {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.record-remarks {
+  font-size: 26rpx;
+  color: #666;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}

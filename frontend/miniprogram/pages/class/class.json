@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "stat-card": "/components/stat-card/index"
+  },
+  "navigationBarTitleText": "班级统计",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

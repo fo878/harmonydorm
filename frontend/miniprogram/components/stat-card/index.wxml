@@ -1,0 +1,6 @@
+<!--components/stat-card/index.wxml-->
+<view class="stat-card" style="background: {{bgColor || '#fff'}}">
+  <view class="stat-label">{{label}}</view>
+  <view class="stat-value" style="color: {{color || '#333'}}">{{value}}</view>
+  <view class="stat-unit" wx:if="{{unit}}">{{unit}}</view>
+</view>

@@ -91,3 +91,78 @@ export interface Statistics {
   totalPoints: number
   avgPoints: number
 }
+
+// 登录请求
+export interface LoginRequest {
+  studentId: string
+  password: string
+}
+
+// 登录响应
+export interface LoginResponse {
+  token: string
+  user: UserInfo
+}
+
+// 总体统计响应
+export interface OverallStatisticsResponse {
+  totalStudents: number
+  totalDormitories: number
+  totalRecords: number
+  totalPoints: number
+  avgPointsPerStudent: number
+}
+
+// 今日统计响应
+export interface TodayStatisticsResponse {
+  date: string
+  totalCount: number
+  totalPoints: number
+  topItems: TopItem[]
+}
+
+// 热门扣分项
+export interface TopItem {
+  itemName: string
+  count: number
+}
+
+// 学生统计响应
+export interface StudentStatisticsResponse {
+  studentId: string
+  name: string
+  class: string
+  dormNumber: string
+  totalPoints: number
+  recordCount: number
+  classRank?: number
+  dormRank?: number
+}
+
+// 班级统计响应
+export interface ClassStatisticsResponse {
+  class: string
+  studentCount: number
+  totalPoints: number
+  avgPoints: number
+  rank: number
+}
+
+// 宿舍统计响应
+export interface DormitoryStatisticsResponse {
+  dormId: number
+  dormNumber: string
+  floor: number
+  currentStudents: number
+  capacity: number
+  totalPoints: number
+  avgPoints: number
+  rank?: number
+}
+
+// 趋势数据响应
+export interface TrendDataResponse {
+  date: string
+  totalCount: number
+  totalPoints: number
+}
