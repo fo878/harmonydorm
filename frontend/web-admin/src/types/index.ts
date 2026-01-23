@@ -13,10 +13,16 @@ export interface PageParams {
   size: number
 }
 
-// 分页响应
+// 分页响应（匹配 Spring Data Page）
 export interface PageResponse<T> {
-  total: number
-  records: T[]
+  content: T[]              // 数据列表（Spring Data Page 标准字段）
+  totalElements: number     // 总记录数（Spring Data Page 标准字段）
+  totalPages: number        // 总页数
+  size: number              // 每页大小
+  number: number            // 当前页码
+  first: boolean            // 是否第一页
+  last: boolean             // 是否最后一页
+  empty: boolean            // 是否为空
 }
 
 // 用户角色
@@ -65,10 +71,11 @@ export interface Dormitory {
 export interface Student {
   studentId: string
   name: string
-  class: string
-  dormId: number
+  class_: string  // 后端字段名为 class_（保留字）
+  dormId?: number
   phone?: string
   role: UserRole
+  isActive?: boolean
   dormitory?: Dormitory
 }
 

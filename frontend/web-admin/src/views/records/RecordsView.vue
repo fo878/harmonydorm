@@ -177,7 +177,7 @@ const formRules: FormRules = {
 const fetchStudents = async () => {
   try {
     const response = await studentApi.getStudents({ page: 1, size: 1000 })
-    students.value = response.data.records
+    students.value = response.data.content
   } catch (error) {
     console.error('Failed to fetch students:', error)
   }

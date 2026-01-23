@@ -29,6 +29,7 @@ import { useUserStore } from '@/stores/user'
 import { useRouter } from 'vue-router'
 import { Fold, Expand, User } from '@element-plus/icons-vue'
 import { ElMessageBox } from 'element-plus'
+import Breadcrumb from './Breadcrumb.vue'
 
 const appStore = useAppStore()
 const userStore = useUserStore()

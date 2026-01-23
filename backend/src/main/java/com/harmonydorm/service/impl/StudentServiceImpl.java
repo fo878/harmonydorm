@@ -128,9 +128,13 @@ public class StudentServiceImpl implements StudentService {
         return studentRepository.findByDormId(dormId);
     }
 
-    @Override
     public List<Student> getStudentsByRole(String role) {
         return studentRepository.findByRole(role);
+    }
+
+    @Override
+    public Page<Student> getStudentsByRole(String role, Pageable pageable) {
+        return studentRepository.findAllByRole(role, pageable);
     }
 
     @Override

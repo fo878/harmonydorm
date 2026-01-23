@@ -24,11 +24,11 @@ public interface StudentService {
 
     Page<Student> getStudents(Pageable pageable);
 
+    Page<Student> getStudentsByRole(String role, Pageable pageable);
+
     List<Student> getStudentsByClass(String class_);
 
     List<Student> getStudentsByDorm(Integer dormId);
-
-    List<Student> getStudentsByRole(String role);
 
     List<Student> searchStudents(String keyword);
 

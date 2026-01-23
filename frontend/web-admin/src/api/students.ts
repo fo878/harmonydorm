@@ -5,6 +5,7 @@ export interface StudentQueryParams extends PageParams {
   keyword?: string
   class?: string
   dormId?: number
+  role?: string  // 角色筛选：STUDENT/TEACHER/ADMIN
 }
 
 export const studentApi = {

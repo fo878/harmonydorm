@@ -3,8 +3,15 @@
     <!-- 搜索栏 -->
     <el-card class="search-card">
       <el-form :inline="true" :model="queryParams" class="search-form">
+        <el-form-item label="角色">
+          <el-select v-model="queryParams.role" placeholder="全部角色" clearable style="width: 120px">
+            <el-option label="学生" value="STUDENT" />
+            <el-option label="班主任" value="TEACHER" />
+            <el-option label="管理员" value="ADMIN" />
+          </el-select>
+        </el-form-item>
         <el-form-item label="班级">
-          <el-select v-model="queryParams.class" placeholder="全部班级" clearable style="width: 150px">
+          <el-select v-model="queryParams.class_" placeholder="全部班级" clearable style="width: 150px">
             <el-option v-for="c in classes" :key="c" :label="c" :value="c" />
           </el-select>
         </el-form-item>
@@ -47,7 +54,7 @@
       <el-table :data="tableData" stripe border>
         <el-table-column prop="studentId" label="学号" width="120" />
         <el-table-column prop="name" label="姓名" width="100" />
-        <el-table-column prop="class" label="班级" width="120" />
+        <el-table-column prop="class_" label="班级" width="120" />
         <el-table-column prop="dormitory.dormNumber" label="宿舍" width="100">
           <template #default="{ row }">
             {{ row.dormitory?.dormNumber || '-' }}
@@ -87,8 +94,6 @@
           :page-sizes="[10, 20, 50, 100]"
           :total="total"
           layout="total, sizes, prev, pager, next, jumper"
-          @current-change="handlePageChange"
-          @size-change="handleSizeChange"
         />
       </div>
     </el-card>
@@ -116,8 +121,8 @@
         <el-form-item label="姓名" prop="name">
           <el-input v-model="formData.name" placeholder="请输入姓名" />
         </el-form-item>
-        <el-form-item label="班级" prop="class">
-          <el-select v-model="formData.class" placeholder="请选择班级" style="width: 100%">
+        <el-form-item label="班级" prop="class_">
+          <el-select v-model="formData.class_" placeholder="请选择班级" style="width: 100%">
             <el-option v-for="c in classes" :key="c" :label="c" :value="c" />
           </el-select>
         </el-form-item>
@@ -164,7 +169,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted, computed } from 'vue'
+import { ref, reactive, onMounted, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 import {
@@ -194,16 +199,17 @@ const classes = ref<string[]>([])
 const dormitories = ref<any[]>([])
 
 const queryParams = reactive<StudentQueryParams>({
-  page: 1,
+  page: 0,  // Spring Data Page 从 0 开始
   size: 20,
   keyword: '',
-  class: ''
+  class_: '',
+  role: ''
 })
 
 const formData = reactive<Partial<Student>>({
   studentId: '',
   name: '',
-  class: '',
+  class_: '',
   dormId: undefined,
   phone: '',
   role: 'STUDENT' as UserRole
@@ -220,7 +226,7 @@ const formRules: FormRules = {
     { pattern: /^[a-zA-Z0-9_]+$/, message: '账号只能包含字母、数字和下划线', trigger: 'blur' }
   ],
   name: [{ required: true, message: '请输入姓名', trigger: 'blur' }],
-  class: [{ required: true, message: '请选择班级', trigger: 'change' }],
+  class_: [{ required: true, message: '请选择班级', trigger: 'change' }],
   dormId: [{ required: true, message: '请选择宿舍', trigger: 'change' }],
   role: [{ required: true, message: '请选择角色', trigger: 'change' }],
   newPassword: [
@@ -252,8 +258,8 @@ const fetchStudents = async () => {
   loading.value = true
   try {
     const response = await studentApi.getStudents(queryParams)
-    tableData.value = response.data.records
-    total.value = response.data.total
+    tableData.value = response.data.content
+    total.value = response.data.totalElements
   } catch (error: any) {
     console.error('Failed to fetch students:', error)
     ElMessage.error('获取学生列表失败')
@@ -294,29 +300,40 @@ const fetchDormitories = async () => {
 
 // 搜索
 const handleSearch = () => {
-  queryParams.page = 1
+  queryParams.page = 0  // Spring Data Page 从 0 开始
   fetchStudents()
 }
 
 // 重置
 const handleReset = () => {
-  queryParams.page = 1
+  queryParams.page = 0  // Spring Data Page 从 0 开始
   queryParams.keyword = ''
-  queryParams.class = ''
+  queryParams.class_ = ''
+  queryParams.role = ''
   fetchStudents()
 }
 
 // 分页变化
 const handlePageChange = (page: number) => {
-  queryParams.page = page
+  queryParams.page = page - 1  // UI 是 1-based，后端是 0-based
   fetchStudents()
 }
 
 const handleSizeChange = (size: number) => {
   queryParams.size = size
-  queryParams.page = 1
+  queryParams.page = 0  // 重置到第一页
   fetchStudents()
 }
+
+// 监听分页变化
+watch(() => queryParams.page, () => {
+  fetchStudents()
+})
+
+watch(() => queryParams.size, () => {
+  queryParams.page = 0  // 重置到第一页（Spring Data Page 从 0 开始）
+  fetchStudents()
+})
 
 // 添加学生
 const handleAdd = () => {
@@ -326,7 +343,7 @@ const handleAdd = () => {
   Object.assign(formData, {
     studentId: '',
     name: '',
-    class: '',
+    class_: '',
     dormId: undefined,
     phone: '',
     role: 'STUDENT'

@@ -1,5 +1,6 @@
 package com.harmonydorm.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -33,8 +34,10 @@ public class Student extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "dorm_id", insertable = false, updatable = false)
+    @JsonIgnore
     private Dormitory dormitory;
 
+    @JsonIgnore
     @Column(name = "password", length = 255)
     private String password;
 

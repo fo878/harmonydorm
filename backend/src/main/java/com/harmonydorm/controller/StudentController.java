@@ -37,15 +37,19 @@ public class StudentController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size,
             @RequestParam(required = false) String class_,
-            @RequestParam(required = false) Integer dormId) {
+            @RequestParam(required = false) Integer dormId,
+            @RequestParam(required = false) String role) {
 
         Pageable pageable = PageRequest.of(page, size, Sort.by("studentId").ascending());
         Page<Student> students;
 
-        if (class_ != null && !class_.isEmpty()) {
+        // 根据角色筛选
+        if (role != null && !role.isEmpty()) {
+            students = studentService.getStudentsByRole(role, pageable);
+        } else if (class_ != null && !class_.isEmpty()) {
             List<Student> classStudents = studentService.getStudentsByClass(class_);
-            // 简化处理：直接返回列表，实际应该做分页
-            students = null; // 需要更复杂的实现
+            // TODO: 实现班级分页查询
+            students = studentService.getStudents(pageable);
         } else {
             students = studentService.getStudents(pageable);
         }
